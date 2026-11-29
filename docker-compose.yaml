@@ -15,7 +15,7 @@ services:
   cart:
     build: ./user
     image: techaddictray/cart:1..0
-    constainer_name: cart
+    container_name: cart
     depends_on:
     - redis
     - catalogue
