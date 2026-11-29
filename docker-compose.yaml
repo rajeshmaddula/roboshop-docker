@@ -5,6 +5,15 @@ services:
     container_name: catalogue
     depends_on:
     - mongodb
+  user:
+    build: ./user
+    image: techaddictray/user:1.0.0
+    container_name: user
+    depends_on: 
+    - redis
+  redis:
+    image: redis:7.0
+    container_name: redis
   frontend:
     build: ./frontend
     image: techaddictray/frontend:1.0.0
