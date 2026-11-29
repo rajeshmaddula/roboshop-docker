@@ -36,7 +36,13 @@ services:
     build: ./mongodb
     image: techaddictray/mongodb:1.0.0
     container_name: mongodb
-  
+  shipping:
+    build: ./shipping
+    image: techaddictray/shipping:1.0.0
+    container_name: shipping
+    depends_on:
+    - mysql
+    - cart
 networks:
   default:
     driver: bridge
