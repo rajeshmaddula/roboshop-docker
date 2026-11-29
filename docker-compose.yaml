@@ -1,14 +1,12 @@
 services:
   catalogue:
-    build:
-      dockerfile: ./catalogue
-    image: techaddict/catalogue
+    build: ./catalogue
+    image: techaddict/catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
   mongodb:
-    build:
-      dockerfile: ./mongodb
+    build: ./mongodb
     image: techaddictray/mongodb:1.0.0
     container_name: mongodb
   
