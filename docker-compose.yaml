@@ -33,7 +33,6 @@ services:
     image: techaddictray/mongodb:1.0.0
     container_name: mongodb
   
-  
 networks:
   default:
     driver: bridge
