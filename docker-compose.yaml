@@ -32,6 +32,11 @@ services:
     container_name: frontend
     ports:
     - "80:80"
+    depends_on:
+    - catalogue
+    - user
+    - cart
+    - shipping
   mongodb:
     build: ./mongodb
     image: techaddictray/mongodb:1.0.0
