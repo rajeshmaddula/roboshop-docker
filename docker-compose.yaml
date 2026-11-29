@@ -16,6 +16,6 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    external: fale # if its true, you need to create network manually
+    external: false # if its true, you need to create network manually
 
 
