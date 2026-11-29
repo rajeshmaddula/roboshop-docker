@@ -1,0 +1,21 @@
+services:
+  catalogue:
+    build:
+      dockerfile: ./catalogue
+    image: techaddict/catalogue
+    container_name: catalogue
+    depends_on:
+    - mongodb
+  mongodb:
+    build:
+      dockerfile: ./mongodb
+    image: techaddictray/mongodb:1.0.0
+    container_name: mongodb
+  
+networks:
+  default:
+    driver: bridge
+    name: roboshop
+    external: fale # if its true, you need to create network manually
+
+
