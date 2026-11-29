@@ -1,14 +1,21 @@
 services:
   catalogue:
     build: ./catalogue
-    image: techaddict/catalogue:1.0.0
+    image: techaddictray/catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
+  frontend:
+    build: ./frontend
+    image: techaddictray/frontend:1.0.0
+    container_name: frontend
+    ports:
+    - "80:80"
   mongodb:
     build: ./mongodb
     image: techaddictray/mongodb:1.0.0
     container_name: mongodb
+  
   
 networks:
   default:
