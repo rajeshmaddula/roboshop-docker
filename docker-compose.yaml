@@ -19,13 +19,6 @@ services:
     depends_on:
     - redis
     - catalogue
-  redis:
-    image: redis:7.0
-    container_name: redis
-  mysql:
-    build: ./mysql
-    image: techaddictray/mysql:1.0.0
-    container_name: mysql
   frontend:
     build: ./frontend
     image: techaddictray/frontend:1.0.0
@@ -38,12 +31,6 @@ services:
     - cart
     - shipping
     - payment
-  rabbitmq:
-    image: rabbitmq:3
-    environment: 
-      RABBITMQ_DEFAULT_USER: roboshop
-      RABBITMQ_DEFAULT_PASS: roboshop123
-    container_name: rabbitmq
   payment:
     build: ./payment
     image: techaddictray/payment:1.0.0
@@ -60,10 +47,6 @@ services:
     - rabbitmq
     - cart
     - user
-  mongodb:
-    build: ./mongodb
-    image: techaddictray/mongodb:1.0.0
-    container_name: mongodb
   shipping:
     build: ./shipping
     image: techaddictray/shipping:1.0.0
@@ -71,10 +54,39 @@ services:
     depends_on:
     - mysql
     - cart
+  mongodb:
+    build: ./mongodb
+    image: techaddictray/mongodb:1.0.0
+    container_name: mongodb
+    volumes:
+    - /:/data/db
+  redis:
+    image: redis:7.0
+    container_name: redis
+    volumes:
+    - redis:/data
+  mysql:
+    build: ./mysql
+    image: techaddictray/mysql:1.0.0
+    container_name: mysql
+  rabbitmq:
+    image: rabbitmq:3
+    environment: 
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
+    container_name: rabbitmq
+    volumes:
+    - rabbitmq:/var/lib/rabbitmq
 networks:
   default:
     driver: bridge
     name: roboshop
     external: false # if its true, you need to create network manually
+volumes:
+  mongodb: # docker volume create mongodb
+  redis:
+  mysql:
+  rabbitmq::
+  
 
 
